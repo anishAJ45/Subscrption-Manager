@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Subscriptions List</title>
+</head>
+<body>
+<h1>All Subscriptions</h1>
+<a href="/subscriptions/new">Add New Subscription</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Plan Name</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>User</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="subscription : ${subscriptions}">
+        <td th:text="${subscription.id}"></td>
+        <td th:text="${subscription.planName}"></td>
+        <td th:text="${subscription.startDate}"></td>
+        <td th:text="${subscription.endDate}"></td>
+        <td th:text="${subscription.user.name}"></td>
+        <td>
+            <a th:href="@{'/subscriptions/edit/' + ${subscription.id}}">Edit</a> |
+            <a th:href="@{'/subscriptions/delete/' + ${subscription.id}}">Delete</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

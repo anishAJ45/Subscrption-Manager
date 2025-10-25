@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Subscription Form</title>
+</head>
+<body>
+<h1>Subscription Form</h1>
+<form th:action="@{/subscriptions}" th:object="${subscription}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    <label>Plan Name:</label>
+    <input type="text" th:field="*{planName}" /><br/>
+    <label>Start Date:</label>
+    <input type="date" th:field="*{startDate}" /><br/>
+    <label>End Date:</label>
+    <input type="date" th:field="*{endDate}" /><br/>
+    <label>User:</label>
+    <select th:field="*{user}">
+        <option th:each="user : ${users}" th:value="${user.id}" th:text="${user.name}"></option>
+    </select><br/>
+    <button type="submit">Submit</button>
+</form>
+<a href="/subscriptions">Back to List</a>
+</body>
+</html>
